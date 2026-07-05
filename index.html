@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Precious Metal Value Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="calculator" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Live UK precious metal prices</p>
+          <h1 id="page-title">Gold and silver item value calculator</h1>
+          <p>
+            Enter your item weight and purity to estimate its metal value using
+            live spot prices converted into GBP per gram.
+          </p>
+        </div>
+
+        <div class="workspace">
+          <form class="controls" id="calculator-form">
+            <fieldset>
+              <legend>Metal</legend>
+              <div class="segmented" role="radiogroup" aria-label="Metal">
+                <label>
+                  <input type="radio" name="metal" value="gold" checked />
+                  <span>Gold</span>
+                </label>
+                <label>
+                  <input type="radio" name="metal" value="silver" />
+                  <span>Silver</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span>Weight</span>
+              <div class="input-row">
+                <input
+                  id="weight"
+                  name="weight"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="10"
+                  inputmode="decimal"
+                />
+                <span>grams</span>
+              </div>
+            </label>
+
+            <label class="field" id="purity-field">
+              <span id="purity-label">Carat</span>
+              <select id="purity" name="purity"></select>
+            </label>
+
+            <label class="field">
+              <span>Custom purity</span>
+              <div class="input-row">
+                <input
+                  id="custom-purity"
+                  name="custom-purity"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  inputmode="decimal"
+                  placeholder="Optional"
+                />
+                <span>%</span>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Buyer's premium</span>
+              <div class="input-row">
+                <input
+                  id="buyer-premium"
+                  name="buyer-premium"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="25"
+                  inputmode="decimal"
+                />
+                <span>%</span>
+              </div>
+            </label>
+          </form>
+
+          <aside class="result-panel" aria-live="polite">
+            <div class="status-row">
+              <span id="status">Fetching live prices...</span>
+              <button id="refresh" type="button" title="Refresh live prices">Refresh</button>
+            </div>
+
+            <div class="value-block">
+              <span>Max auction bid</span>
+              <strong id="max-auction-bid">--</strong>
+            </div>
+
+            <dl class="breakdown">
+              <div>
+                <dt>Live price</dt>
+                <dd id="live-price">--</dd>
+              </div>
+              <div>
+                <dt>Selected target price</dt>
+                <dd id="selected-gram-price">--</dd>
+              </div>
+              <div>
+                <dt>Pure metal weight</dt>
+                <dd id="pure-weight">--</dd>
+              </div>
+              <div>
+                <dt>Purity used</dt>
+                <dd id="purity-used">--</dd>
+              </div>
+              <div>
+                <dt id="target-label">97.5% target</dt>
+                <dd id="target-value">--</dd>
+              </div>
+              <div>
+                <dt>Buyer's premium</dt>
+                <dd id="premium-used">--</dd>
+              </div>
+              <div>
+                <dt>Estimated value</dt>
+                <dd id="estimated-value">--</dd>
+              </div>
+            </dl>
+
+            <section class="price-guide" aria-labelledby="price-guide-title">
+              <h2 id="price-guide-title">Gold prices per gram at 97.5%</h2>
+              <div id="price-guide" class="price-guide-list"></div>
+            </section>
+
+            <p class="source-note">
+              Source:
+              <a id="source-link" href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noreferrer">
+                Fawaz Ahmed Currency API
+              </a>
+              <span id="last-checked">Last checked: --</span>
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
